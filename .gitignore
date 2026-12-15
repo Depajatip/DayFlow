@@ -1,0 +1,21 @@
+# Database lokal
+*.db
+*.sqlite
+*.sqlite3
+
+# Hasil compile C++
+*.o
+*.exe
+*.out
+
+# Editor
+.vscode/
+.idea/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+
+# File sementara
+*.log
+*.tmp
