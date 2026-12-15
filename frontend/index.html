@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayFlow - Daily Activity Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">DayFlow</h2>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+            <a href="#" class="nav-link" data-page="activities">Daily Activity</a>
+            <a href="#" class="nav-link" data-page="tasks">Task Management</a>
+            <a href="#" class="nav-link" data-page="reports">Activity Report</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-link" data-page="profile">Profile</a>
+            <a href="#" id="logout-btn">Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+            <header class="topbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Selamat datang kembali!</p>
+                </div>
+                <div class="user-info">
+                    <div class="avatar">U</div>
+                    <span>User DayFlow</span>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <h1>Selamat Datang di DayFlow!</h1>
+                <p>Atur aktivitas dan selesaikan tugasmu setiap hari.</p>
+            </section>
+
+            <section class="summary-container">
+                <div class="summary-card">
+                    <div class="card-icon blue">A</div>
+                    <div>
+                        <p>Total Aktivitas</p>
+                        <h2 id="total-activities">0</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon orange">T</div>
+                    <div>
+                        <p>Total Tugas</p>
+                        <h2 id="total-tasks">0</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon green">S</div>
+                    <div>
+                        <p>Tugas Selesai</p>
+                        <h2 id="completed-tasks">0</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon purple">P</div>
+                    <div>
+                        <p>Progress Aktivitas</p>
+                        <h2 id="activity-progress">0%</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="content-card">
+                    <h3>Aktivitas Terbaru</h3>
+                    <div id="recent-activities">
+                        <p class="empty-message">Belum ada aktivitas.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Tugas Mendatang</h3>
+                    <div id="upcoming-tasks">
+                        <p class="empty-message">Belum ada tugas.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- DAILY ACTIVITY -->
+        <section class="page" id="activities">
+            <header class="topbar">
+                <div>
+                    <h2>Daily Activity</h2>
+                    <p>Kelola jadwal aktivitas harianmu.</p>
+                </div>
+            </header>
+
+            <div class="content-card">
+                <div class="section-heading">
+                    <h3>Tambah Aktivitas</h3>
+                </div>
+
+                <form id="activity-form">
+                    <div class="form-group">
+                        <label for="activity-title">Nama Aktivitas</label>
+                        <input type="text" id="activity-title"
+                            placeholder="Contoh: Belajar Algoritma" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity-description">Deskripsi</label>
+                        <textarea id="activity-description"
+                            placeholder="Deskripsi aktivitas"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="activity-date">Tanggal</label>
+                            <input type="date" id="activity-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="activity-start">Waktu Mulai</label>
+                            <input type="time" id="activity-start" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="activity-end">Waktu Selesai</label>
+                            <input type="time" id="activity-end" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Tambah Aktivitas
+                    </button>
+                </form>
+            </div>
+
+            <div class="content-card list-card">
+                <h3>Daftar Aktivitas</h3>
+                <div id="activity-list">
+                    <p class="empty-message">Belum ada aktivitas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASK MANAGEMENT -->
+        <section class="page" id="tasks">
+            <header class="topbar">
+                <div>
+                    <h2>Task Management</h2>
+                    <p>Kelola tugas dan deadline-mu.</p>
+                </div>
+            </header>
+
+            <div class="content-card">
+                <h3>Tambah Tugas</h3>
+
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="task-title">Nama Tugas</label>
+                        <input type="text" id="task-title"
+                            placeholder="Contoh: Mengerjakan UAS" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-description">Deskripsi</label>
+                        <textarea id="task-description"
+                            placeholder="Deskripsi tugas"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-deadline">Deadline</label>
+                            <input type="datetime-local" id="task-deadline" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-priority">Prioritas</label>
+                            <select id="task-priority" required>
+                                <option value="Tinggi">Tinggi</option>
+                                <option value="Sedang" selected>Sedang</option>
+                                <option value="Rendah">Rendah</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Tambah Tugas
+                    </button>
+                </form>
+            </div>
+
+            <div class="content-card list-card">
+                <h3>Daftar Tugas</h3>
+                <div id="task-list">
+                    <p class="empty-message">Belum ada tugas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY REPORT -->
+        <section class="page" id="reports">
+            <header class="topbar">
+                <div>
+                    <h2>Activity Report</h2>
+                    <p>Ringkasan aktivitas dan tugasmu.</p>
+                </div>
+            </header>
+
+            <div class="content-card">
+                <h3>Laporan Aktivitas</h3>
+                <p class="empty-message">
+                    Laporan akan ditampilkan setelah data tersedia.
+                </p>
+            </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page" id="profile">
+            <header class="topbar">
+                <div>
+                    <h2>Profile</h2>
+                    <p>Informasi akun pengguna.</p>
+                </div>
+            </header>
+
+            <div class="content-card">
+                <h3>Profil Pengguna</h3>
+                <p>Nama: User DayFlow</p>
+                <p>Email: user@example.com</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
