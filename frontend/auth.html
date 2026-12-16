@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#eef6ff">
+    <title>DayFlow - Masuk atau Daftar</title>
+    <link rel="stylesheet" href="css/user.css">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <header class="auth-header">
+            <a class="auth-brand" href="index.html">DayFlow</a>
+            <button type="button" class="auth-theme-toggle" id="auth-theme-toggle"
+                aria-label="Aktifkan mode gelap" aria-pressed="false">
+                <span class="auth-theme-icon" aria-hidden="true">☾</span>
+            </button>
+        </header>
+
+        <div class="auth-intro">
+            <p class="auth-eyebrow">RUANG UNTUK HARI YANG LEBIH TERATUR</p>
+            <h1 id="auth-title">Selamat datang kembali</h1>
+            <p id="auth-description">Masuk untuk melanjutkan perjalanan harianmu.</p>
+        </div>
+
+        <div class="auth-mode-switch" aria-label="Pilih halaman autentikasi">
+            <button type="button" class="auth-mode-button active" id="login-mode"
+                aria-pressed="true">
+                Masuk
+            </button>
+            <button type="button" class="auth-mode-button" id="register-mode"
+                aria-pressed="false">
+                Daftar
+            </button>
+        </div>
+
+        <p class="auth-notice" id="auth-notice" role="status" aria-live="polite" hidden></p>
+
+        <form class="auth-form" id="login-form">
+            <div class="auth-field">
+                <label for="login-email">Gmail</label>
+                <input type="email" id="login-email" name="email"
+                    placeholder="nama@gmail.com" autocomplete="username" required>
+            </div>
+
+            <div class="auth-field">
+                <label for="login-password">Kata sandi</label>
+                <div class="auth-password-field">
+                    <input type="password" id="login-password" name="password"
+                        placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+                    <button type="button" class="auth-password-toggle"
+                        data-password-target="login-password" aria-pressed="false">
+                        Tampilkan
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">Masuk ke DayFlow</button>
+        </form>
+
+        <form class="auth-form" id="register-form" hidden>
+            <div class="auth-field">
+                <label for="register-name">Nama</label>
+                <input type="text" id="register-name" name="name"
+                    placeholder="Masukkan nama" autocomplete="name" required>
+            </div>
+
+            <div class="auth-field">
+                <label for="register-email">Gmail</label>
+                <input type="email" id="register-email" name="email"
+                    placeholder="nama@gmail.com" autocomplete="email" required>
+            </div>
+
+            <div class="auth-field">
+                <label for="register-password">Kata sandi</label>
+                <div class="auth-password-field">
+                    <input type="password" id="register-password" name="password"
+                        placeholder="Minimal 8 karakter" autocomplete="new-password"
+                        minlength="8" required>
+                    <button type="button" class="auth-password-toggle"
+                        data-password-target="register-password" aria-pressed="false">
+                        Tampilkan
+                    </button>
+                </div>
+            </div>
+
+            <div class="auth-field">
+                <label for="register-password-confirm">Ulangi kata sandi</label>
+                <div class="auth-password-field">
+                    <input type="password" id="register-password-confirm"
+                        name="password-confirm" placeholder="Ketik ulang kata sandi"
+                        autocomplete="new-password" required>
+                    <button type="button" class="auth-password-toggle"
+                        data-password-target="register-password-confirm" aria-pressed="false">
+                        Tampilkan
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">Buat akun</button>
+        </form>
+
+        <p class="auth-admin-link">
+            Administrator? <a href="admin-login.html">Masuk melalui portal admin</a>
+        </p>
+    </main>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/user-auth.js"></script>
+</body>
+</html>

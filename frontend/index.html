@@ -3,26 +3,35 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DayFlow - Daily Activity Management</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/user.css">
 </head>
 <body>
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
-        <h2 class="logo">DayFlow</h2>
+        <div class="sidebar-header">
+            <h2 class="logo">DayFlow</h2>
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle"
+                aria-label="Buka menu navigasi" aria-expanded="false"
+                aria-controls="sidebar-menu">
+                <span aria-hidden="true">⋮</span>
+            </button>
+        </div>
 
-        <nav>
-            <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
-            <a href="#" class="nav-link" data-page="activities">Daily Activity</a>
-            <a href="#" class="nav-link" data-page="tasks">Task Management</a>
-            <a href="#" class="nav-link" data-page="reports">Activity Report</a>
-        </nav>
+        <div class="sidebar-menu" id="sidebar-menu">
+            <nav aria-label="Navigasi utama">
+                <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-page="activities">Daily Activity</a>
+                <a href="#" class="nav-link" data-page="tasks">Task Management</a>
+                <a href="#" class="nav-link" data-page="reports">Activity Report</a>
+            </nav>
 
-        <div class="sidebar-footer">
-            <a href="#" class="nav-link" data-page="profile">Profile</a>
-            <a href="#" id="logout-btn">Logout</a>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link" data-page="profile">Profile</a>
+                <a href="auth.html" id="logout-btn">Logout</a>
+            </div>
         </div>
     </aside>
 
@@ -36,9 +45,17 @@
                     <h2>Dashboard</h2>
                     <p>Selamat datang kembali!</p>
                 </div>
-                <div class="user-info">
-                    <div class="avatar">U</div>
-                    <span>User DayFlow</span>
+                <div class="topbar-actions">
+                    <button type="button" class="theme-toggle" id="theme-toggle"
+                        aria-label="Aktifkan mode gelap" aria-pressed="false">
+                        <span class="theme-icon" aria-hidden="true">☾</span>
+                        <span>Mode Gelap</span>
+                        <span class="theme-switch" aria-hidden="true"><span></span></span>
+                    </button>
+                    <div class="user-info">
+                        <div class="avatar">U</div>
+                        <span id="user-name">User DayFlow</span>
+                    </div>
                 </div>
             </header>
 
@@ -239,13 +256,22 @@
 
             <div class="content-card">
                 <h3>Profil Pengguna</h3>
-                <p>Nama: User DayFlow</p>
-                <p>Email: user@example.com</p>
+                <dl class="profile-details">
+                    <div class="profile-detail">
+                        <dt>Nama</dt>
+                        <dd id="profile-name">User DayFlow</dd>
+                    </div>
+                    <div class="profile-detail">
+                        <dt>Email</dt>
+                        <dd id="profile-email">user@example.com</dd>
+                    </div>
+                </dl>
             </div>
         </section>
 
     </main>
 
-    <script src="js/script.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/user-dashboard.js"></script>
 </body>
 </html>

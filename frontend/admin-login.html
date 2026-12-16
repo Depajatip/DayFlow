@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#eef6ff">
+    <title>DayFlow - Portal Admin</title>
+    <link rel="stylesheet" href="css/user.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="auth-page admin-login-page">
+    <main class="auth-card admin-login-card">
+        <header class="auth-header">
+            <a class="auth-brand" href="auth.html">DayFlow</a>
+            <button type="button" class="auth-theme-toggle" id="admin-login-theme"
+                aria-label="Aktifkan mode gelap" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+            </button>
+        </header>
+
+        <div class="auth-intro">
+            <p class="auth-eyebrow">PORTAL KHUSUS ADMINISTRATOR</p>
+            <h1>Login Admin</h1>
+            <p>Masuk untuk mengelola pengguna dan memantau aktivitas DayFlow.</p>
+        </div>
+
+        <p class="auth-notice" id="admin-login-notice"
+            role="status" aria-live="polite" hidden></p>
+
+        <form class="auth-form" id="admin-login-form">
+            <div class="auth-field">
+                <label for="admin-email">Gmail</label>
+                <input type="email" id="admin-email" name="email"
+                    placeholder="Masukkan Gmail administrator"
+                    autocomplete="username" required>
+            </div>
+
+            <div class="auth-field">
+                <label for="admin-password">Kata sandi</label>
+                <div class="auth-password-field">
+                    <input type="password" id="admin-password" name="password"
+                        placeholder="Masukkan kata sandi admin"
+                        autocomplete="current-password" required>
+                    <button type="button" class="auth-password-toggle"
+                        data-password-target="admin-password" aria-pressed="false">
+                        Tampilkan
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">Masuk ke Dashboard Admin</button>
+        </form>
+
+        <p class="auth-admin-link">
+            Bukan administrator? <a href="auth.html">Kembali ke login pengguna</a>
+        </p>
+    </main>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/admin-login.js"></script>
+</body>
+</html>

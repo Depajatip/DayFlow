@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#eef6ff">
+    <title>DayFlow - Dashboard Admin</title>
+    <link rel="stylesheet" href="css/user.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-brand-row">
+            <a class="admin-brand" href="admin.html">DayFlow</a>
+            <span class="admin-badge">ADMIN</span>
+        </div>
+
+        <nav class="admin-nav" aria-label="Navigasi admin">
+            <button type="button" class="admin-nav-link active"
+                data-admin-page="admin-dashboard">Dashboard Statistik</button>
+            <button type="button" class="admin-nav-link"
+                data-admin-page="admin-users">Manajemen Pengguna</button>
+            <button type="button" class="admin-nav-link"
+                data-admin-page="admin-activities">Log Aktivitas</button>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <span id="admin-account-name">Administrator</span>
+            <button type="button" class="admin-logout" id="admin-logout">Logout</button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <button type="button" class="admin-menu-toggle" id="admin-menu-toggle"
+                aria-label="Buka navigasi admin" aria-expanded="false"
+                aria-controls="admin-sidebar">☰</button>
+            <div class="admin-heading">
+                <p class="admin-eyebrow">DAYFLOW MANAGEMENT</p>
+                <h1 id="admin-page-title">Dashboard Statistik</h1>
+            </div>
+            <button type="button" class="theme-toggle admin-theme-toggle"
+                id="admin-theme-toggle" aria-label="Aktifkan mode gelap"
+                aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">☾</span>
+                <span>Mode Gelap</span>
+            </button>
+        </header>
+
+        <p class="admin-notice" id="admin-notice" role="status"
+            aria-live="polite" hidden></p>
+
+        <section class="admin-panel active" id="admin-dashboard">
+            <div class="admin-stats-grid">
+                <article class="admin-stat-card">
+                    <span>Total Pengguna</span>
+                    <strong id="stat-users">0</strong>
+                </article>
+                <article class="admin-stat-card">
+                    <span>Total Admin</span>
+                    <strong id="stat-admins">0</strong>
+                </article>
+                <article class="admin-stat-card">
+                    <span>Total Aktivitas</span>
+                    <strong id="stat-activities">0</strong>
+                </article>
+            </div>
+            <section class="admin-content-card">
+                <h2>Ringkasan</h2>
+                <p>Gunakan menu untuk mengelola akun dan memantau aktivitas pengguna.</p>
+            </section>
+        </section>
+
+        <section class="admin-panel" id="admin-users">
+            <section class="admin-content-card">
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Manajemen Pengguna</h2>
+                        <p>Perbarui role atau hapus akun yang tidak diperlukan.</p>
+                    </div>
+                    <button type="button" class="admin-refresh" data-refresh="users">
+                        Muat ulang
+                    </button>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Gmail</th>
+                                <th>Role</th>
+                                <th>Terdaftar</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-list"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section class="admin-panel" id="admin-activities">
+            <section class="admin-content-card">
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Log Aktivitas Pengguna</h2>
+                        <p>Daftar aktivitas seluruh akun, hanya untuk pemantauan.</p>
+                    </div>
+                    <button type="button" class="admin-refresh" data-refresh="activities">
+                        Muat ulang
+                    </button>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Pengguna</th>
+                                <th>Gmail</th>
+                                <th>Aktivitas</th>
+                                <th>Jadwal</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-activities-list"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
